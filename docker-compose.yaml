@@ -1,0 +1,29 @@
+version: '3'
+
+services:
+  yml-rest-api-app:
+    container_name: yml-rest-api-app
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./:/var/www
+    ports:
+      - "8080:8080"
+    networks:
+      - yml-rest-api-network
+
+  yml-rest-api-redis:
+    container_name: yml-rest-api-redis
+    image: redis:latest
+    restart: unless-stopped
+    ports:
+      - "9079:6379"
+    networks:
+      - yml-rest-api-network
+
+#Docker Networks
+networks:
+  yml-rest-api-network:
+    driver: bridge
