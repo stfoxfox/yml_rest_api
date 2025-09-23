@@ -23,6 +23,20 @@ services:
     networks:
       - yml-rest-api-network
 
+  yml-rest-api-elasticsearch:
+    container_name: yml-rest-api-elasticsearch
+    build:
+      context: .
+      dockerfile: .docker/elasticsearch/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./elasticsearch:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    networks:
+      - yml-rest-api-network
+
 #Docker Networks
 networks:
   yml-rest-api-network:
