@@ -5,7 +5,7 @@ services:
     container_name: yml-rest-api-app
     build:
       context: .
-      dockerfile: .deployment/tests/Dockerfile
+      dockerfile: .docker/Dockerfile
     restart: unless-stopped
     volumes:
       - ./:/var/www

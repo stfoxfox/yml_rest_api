@@ -206,9 +206,11 @@ RUN apt-get clean \
 
 ENV PHP_IDE_CONFIG 'serverName=yml-rest-api-app'
 
-COPY ../../.docker ${ROOT}
+COPY . ${ROOT}
 
-COPY .docker/tests/conf.d/* /usr/local/etc/php/conf.d/
+COPY .docker/conf.d/* /usr/local/etc/php/conf.d/
 
-RUN composer install
-RUN /var/www/bin/console cache:clear
+RUN chmod +x .docker/entrypoint.sh
+RUN cat .docker/utilities.sh >> ~/.bashrc
+
+ENTRYPOINT [".docker/entrypoint.sh"]
