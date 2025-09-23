@@ -152,7 +152,7 @@ ENV PHP_IDE_CONFIG 'serverName=yml-rest-api-app'
 
 COPY . ${ROOT}
 
-COPY .development/tests/conf.d/* /usr/local/etc/php/conf.d/
+COPY .deployment/tests/conf.d/* /usr/local/etc/php/conf.d/
 
 RUN composer install
 RUN php /var/www/bin/console cache:clear
