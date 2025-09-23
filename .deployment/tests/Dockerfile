@@ -69,17 +69,6 @@ RUN docker-php-ext-configure zip && docker-php-ext-install zip;
 RUN docker-php-ext-install mbstring;
 
 ###########################################
-# GD
-###########################################
-
-RUN docker-php-ext-configure gd \
-            --prefix=/usr \
-            --with-jpeg \
-            --with-webp \
-            --with-freetype \
-    && docker-php-ext-install gd;
-
-###########################################
 # xDebug
 ###########################################
 ARG INSTALL_XDEBUG=true
@@ -133,18 +122,6 @@ RUN if [ ${INSTALL_EXIF} = true ]; then \
       && docker-php-ext-enable exif; \
   fi
 
-###########################################
-# RabbitMQ
-###########################################
-
-ARG INSTALL_RABBITMQ=true
-
-RUN if [ ${INSTALL_RABBITMQ} = true ]; then \
-      apt-get install -yqq --no-install-recommends --show-progress librabbitmq-dev \
-      && pecl -q install -o -f amqp \
-      && docker-php-ext-enable amqp; \
-  fi
-
 ###########################################################################
 # Human Language and Character Encoding Support
 ###########################################################################
@@ -156,38 +133,6 @@ RUN if [ ${INSTALL_INTL} = true ]; then \
       && docker-php-ext-configure intl \
       && docker-php-ext-install intl; \
   fi
-
-###########################################
-# pdo_pgsql
-###########################################
-
-ARG INSTALL_PDO_PGSQL=false
-
-RUN if [ ${INSTALL_PDO_PGSQL} = true ]; then \
-      docker-php-ext-install pdo_pgsql; \
-  fi
-
-###########################################
-# pgsql
-###########################################
-
-ARG INSTALL_PGSQL=false
-
-RUN if [ ${INSTALL_PGSQL} = true ]; then \
-      docker-php-ext-install pgsql; \
-  fi
-
-###########################################
-# ftp
-###########################################
-ARG INSTALL_FTP=false
-
-RUN if [ ${INSTALL_FTP} = true ]; then \
-      docker-php-ext-configure ftp \
-      && docker-php-ext-install ftp \
-      && docker-php-ext-enable ftp; \
-  fi
-
 
 ###########################################
 # Composer
@@ -207,7 +152,7 @@ ENV PHP_IDE_CONFIG 'serverName=yml-rest-api-app'
 
 COPY . ${ROOT}
 
-COPY .docker/tests/conf.d/* /usr/local/etc/php/conf.d/
+COPY .development/tests/conf.d/* /usr/local/etc/php/conf.d/
 
 RUN composer install
 RUN php /var/www/bin/console cache:clear
