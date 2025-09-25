@@ -27,7 +27,7 @@ final class ElasticsearchClient implements ElasticsearchClientInterface
     /**
      * @throws ElasticsearchException
      */
-    public function sendRequest(string $uri, string $method, string $body): ResponseInterface
+    public function sendRequest(string $uri, string $method, string $body = ''): ResponseInterface
     {
         try {
             return $this->client->send(
@@ -35,15 +35,13 @@ final class ElasticsearchClient implements ElasticsearchClientInterface
                     $method,
                     $uri,
                     [
-                        'headers' => [
-                            'Accept' => 'application/json',
-                        ],
-                        'auth' => [
-                            $this->user,
-                            $this->password,
-                        ],
-                        'json' => $body,
-                    ]
+                        'Authorization' => sprintf(
+                            'Basic %s',
+                            base64_encode($this->user . ':' . $this->password)
+                        ),
+                        'Content-Type' => 'application/json',
+                    ],
+                    $body
                 )
             );
         } catch (ClientException $exception) {
