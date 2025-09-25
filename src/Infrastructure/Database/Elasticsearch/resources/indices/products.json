@@ -1,0 +1,59 @@
+{
+    "mappings": {
+        "properties": {
+            "id": {
+                "type": "integer"
+            },
+            "name": {
+                "type": "text"
+            },
+            "url": {
+                "type": "keyword"
+            },
+            "price": {
+                "type": "float"
+            },
+            "oldPrice": {
+                "type": "float"
+            },
+            "currency": {
+                "type": "keyword"
+            },
+            "categories": {
+                "type": "integer"
+            },
+            "images": {
+                "type": "keyword"
+            },
+            "vendor": {
+                "type": "keyword"
+            },
+            "vendorCode": {
+                "type": "keyword"
+            },
+            "model": {
+                "type": "keyword"
+            },
+            "description": {
+                "type": "text"
+            },
+            "countryOfOrigin": {
+                "type": "keyword"
+            },
+            "properties": {
+                "type": "nested",
+                "properties": {
+                    "name": {
+                        "type": "keyword"
+                    },
+                    "value": {
+                        "type": "keyword"
+                    },
+                    "unit": {
+                        "type": "keyword"
+                    }
+                }
+            }
+        }
+    }
+}
