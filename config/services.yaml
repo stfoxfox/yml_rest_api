@@ -11,6 +11,9 @@ parameters:
     product:
       name: '%env(resolve:ELASTICSEARCH_PRODUCT_INDEX)%'
       settings: '%kernel.project_dir%/src/Infrastructure/Database/Elasticsearch/resources/indices/products.json'
+    category:
+      name: '%env(resolve:ELASTICSEARCH_CATEGORY_INDEX)%'
+      settings: '%kernel.project_dir%/src/Infrastructure/Database/Elasticsearch/resources/indices/categories.json'
 
 services:
   # default configuration for services in *this* file
