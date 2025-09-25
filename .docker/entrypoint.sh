@@ -14,6 +14,7 @@ initialStuff() {
   vendor/bin/rr get --location bin/
   chmod +x /var/www/bin/rr
   php /var/www/bin/console cache:clear
+  php /var/www/bin/console elasticsearch:create-indices
 }
 
 initialStuff

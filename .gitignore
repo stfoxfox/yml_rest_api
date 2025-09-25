@@ -21,4 +21,4 @@
 /.phpunit.cache/
 ###< phpunit/phpunit ###
 
-elasticsearch
+/elasticsearch
