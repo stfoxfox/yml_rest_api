@@ -1,22 +1,58 @@
 framework:
-    messenger:
-        # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
-        # failure_transport: failed
+  messenger:
+    default_bus: command.bus
+    failure_transport: failed
 
-        transports:
-            # https://symfony.com/doc/current/messenger.html#transport-configuration
-            # async: '%env(MESSENGER_TRANSPORT_DSN)%'
-            # failed: 'doctrine://default?queue_name=failed'
-            # sync: 'sync://'
+    buses:
+      command.bus: ~
+      query.bus: ~
 
-        routing:
-            # Route your messages to the transports
-            # 'App\Message\YourMessage': async
+    transports:
+      failed:
+        dsn: 'doctrine://default?queue_name=failed'
 
-# when@test:
-#    framework:
-#        messenger:
-#            transports:
-#                # replace with your transport name here (e.g., my_transport: 'in-memory://')
-#                # For more Messenger testing tools, see https://github.com/zenstruck/messenger-test
-#                async: 'in-memory://'
+      sync:
+        dsn: 'sync://'
+
+      import_file:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        retry_strategy:
+          max_retries: 3
+          delay: 1000
+          multiplier: 2
+          max_delay: 0
+        options:
+          exchange:
+            name: import_file_exchange
+            type: direct
+            default_publish_routing_key: import_file_message
+          queues:
+            import_file_queue:
+              binding_keys: [ import_file_message ]
+
+      create_category:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        options:
+          exchange:
+            name: create_category_exchange
+            type: direct
+            default_publish_routing_key: create_category_message
+          queues:
+            create_category_queue:
+              binding_keys: [ create_category_message ]
+
+      create_product:
+        dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+        options:
+          exchange:
+            name: create_product_exchange
+            type: direct
+            default_publish_routing_key: create_product_message
+          queues:
+            create_product_queue:
+              binding_keys: [ create_product_message ]
+
+    routing:
+      'App\Application\Import\Command\ImportFileCommand': import_file
+      'App\Application\Category\Command\CreateCategoryCommand': create_category
+      'App\Application\Product\Command\CreateProductCommand': create_product

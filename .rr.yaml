@@ -1,5 +1,8 @@
 version: "3"
 
+rpc:
+  listen: tcp://127.0.0.1:6001
+
 server:
   command: "php public/index.php"
   env:
@@ -26,13 +29,36 @@ http:
       idle_ttl: 0s
       watch_tick: 1s
 
+service:
+  import_file:
+    command: php /var/www/bin/console messenger:consume import_file
+    process_num: 2
+    exec_timeout: 60s
+    service_name_in_log: true
+    remain_after_exit: true
+    restart_sec: 1
+  create_category:
+    command: php /var/www/bin/console messenger:consume create_category
+    process_num: 2
+    exec_timeout: 10s
+    service_name_in_log: true
+    remain_after_exit: true
+    restart_sec: 1
+  create_product:
+    command: php /var/www/bin/console messenger:consume create_product
+    process_num: 2
+    exec_timeout: 10s
+    service_name_in_log: true
+    remain_after_exit: true
+    restart_sec: 1
+
 logs:
   mode: development
   channels:
     http:
-      level: debug # Log all http requests, set to info to disable
+      level: debug
     server:
-      level: info # Everything written to worker stderr is logged
+      level: info
       mode: raw
     metrics:
       level: debug

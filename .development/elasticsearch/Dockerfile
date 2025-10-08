@@ -3,8 +3,8 @@ FROM docker.elastic.co/elasticsearch/elasticsearch:8.11.0
 RUN elasticsearch-plugin install --batch analysis-icu && \
     elasticsearch-plugin install --batch analysis-phonetic
 
-COPY .docker/elasticsearch/conf.d/elasticsearch.yml /usr/share/elasticsearch/config/
-COPY .docker/elasticsearch/conf.d/jvm.options /usr/share/elasticsearch/config/
+COPY .development/elasticsearch/conf.d/elasticsearch.yml /usr/share/elasticsearch/config/
+COPY .development/elasticsearch/conf.d/jvm.options /usr/share/elasticsearch/config/
 
 USER elasticsearch
 
