@@ -1,0 +1,12 @@
+nelmio_api_doc:
+  documentation:
+    info:
+      title: YML API app
+      description: API documentation!
+      version: 1.0.0
+    servers:
+      - url: http://localhost:8080/
+        description: Developer mode
+  areas:
+    path_patterns:
+      - ^/api(?!/doc.json$)
