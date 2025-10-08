@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE yml_catalog SYSTEM "shops.dtd">
+<yml_catalog date="2024-01-15 12:00">
+    <shop>
+        <name>Example Shop</name>
+        <company>Example Company</company>
+        <url>https://example.com</url>
+
+        <categories>
+            <category id="1">Электроника</category>
+        </categories>
+
+        <offers>
+            <offer id="12345" available="true">
+                <url>https://example.com/product/12345</url>
+                <price>2999.00</price>
+                <currencyId>RUB</currencyId>
+                <categoryId>1</categoryId>
+                <picture>https://example.com/images/product12345.jpg</picture>
+                <name>Смартфон Example Pro</name>
+                <description>Современный смартфон с отличными характеристиками</description>
+                <vendor>Example Brand</vendor>
+                <model>Pro 2024</model>
+                <param name="Диагональ экрана" unit="дюйм">6.7</param>
+<!--                <param name="Объем оперативной памяти" unit="ГБ">8</param>-->
+<!--                <param name="Объем встроенной памяти" unit="ГБ">128</param>-->
+<!--                <param name="Основная камера" unit="Мп">48</param>-->
+<!--                <param name="Емкость аккумулятора" unit="мАч">5000</param>-->
+            </offer>
+        </offers>
+    </shop>
+</yml_catalog>

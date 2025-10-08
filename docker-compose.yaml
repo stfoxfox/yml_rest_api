@@ -5,12 +5,16 @@ services:
     container_name: yml-rest-api-app
     build:
       context: .
-      dockerfile: .docker/Dockerfile
+      dockerfile: .development/Dockerfile
     restart: unless-stopped
     volumes:
       - ./:/var/www
     ports:
       - "8080:8080"
+    depends_on:
+      - yml-rest-api-redis
+      - yml-rest-api-elasticsearch
+      - yml-rest-api-rabbitmq
     networks:
       - yml-rest-api-network
 
@@ -19,7 +23,7 @@ services:
     image: redis:latest
     restart: unless-stopped
     ports:
-      - "9079:6379"
+      - "16379:6379"
     networks:
       - yml-rest-api-network
 
@@ -27,7 +31,7 @@ services:
     container_name: yml-rest-api-elasticsearch
     build:
       context: .
-      dockerfile: .docker/elasticsearch/Dockerfile
+      dockerfile: .development/elasticsearch/Dockerfile
     restart: unless-stopped
     volumes:
       - ./elasticsearch:/usr/share/elasticsearch/data
@@ -37,7 +41,19 @@ services:
     networks:
       - yml-rest-api-network
 
-#Docker Networks
+  yml-rest-api-rabbitmq:
+    image: rabbitmq:management
+    container_name: yml-rest-api-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: user
+      RABBITMQ_DEFAULT_PASS: password
+      RABBITMQ_DEFAULT_VHOST: '/'
+    ports:
+      - "15672:5672"
+    networks:
+      - yml-rest-api-network
+
 networks:
   yml-rest-api-network:
     driver: bridge
