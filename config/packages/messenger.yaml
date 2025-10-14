@@ -56,3 +56,4 @@ framework:
       'App\Application\Import\Command\ImportFileCommand': import_file
       'App\Application\Category\Command\CreateCategoryCommand': create_category
       'App\Application\Product\Command\CreateProductCommand': create_product
+      'App\Application\Product\Query\FindProductByIdQuery': sync
