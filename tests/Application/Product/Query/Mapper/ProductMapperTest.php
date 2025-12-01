@@ -2,10 +2,9 @@
 
 namespace App\Tests\Application\Product\Query\Mapper;
 
-use App\Application\Product\Query\Dto\PropertyDto;
 use App\Application\Product\Query\Mapper\ProductMapper;
 use App\Application\Product\Query\Mapper\PropertyMapper;
-use App\Domain\Product\Entity\Product;
+use App\Infrastructure\Http\Product\Response\Dto\PropertyDto;
 use App\Tests\Fixture\Domain\ProductFixture;
 use App\Tests\Fixture\Domain\PropertyFixture;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;

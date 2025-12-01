@@ -2,10 +2,10 @@
 
 namespace App\Application\Product\Query;
 
-use App\Application\Product\Query\Dto\ProductDto;
 use App\Application\Product\Query\Mapper\ProductMapper;
 use App\Application\QueryHandler;
 use App\Domain\Product\Service\FindProductServiceInterface;
+use App\Infrastructure\Http\Product\Response\Dto\ProductDto;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]

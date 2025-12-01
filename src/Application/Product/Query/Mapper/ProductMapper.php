@@ -2,10 +2,10 @@
 
 namespace App\Application\Product\Query\Mapper;
 
-use App\Application\Product\Query\Dto\ProductDto;
-use App\Application\Product\Query\Dto\PropertyDto;
 use App\Domain\Product\Entity\Embedded\Property;
 use App\Domain\Product\Entity\Product;
+use App\Infrastructure\Http\Product\Response\Dto\ProductDto;
+use App\Infrastructure\Http\Product\Response\Dto\PropertyDto;
 
 final readonly class ProductMapper
 {

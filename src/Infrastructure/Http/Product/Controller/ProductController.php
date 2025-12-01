@@ -2,14 +2,14 @@
 
 namespace App\Infrastructure\Http\Product\Controller;
 
-use App\Application\Product\Query\Dto\ProductDto;
 use App\Application\Product\Query\FindProductByIdQuery;
 use App\Application\QueryBus;
+use App\Infrastructure\Http\Product\Response\Dto\ProductDto;
 use App\Infrastructure\Http\Product\Response\FindProductResponse;
 use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Routing\Attribute\Route;
-use OpenApi\Attributes as OA;
 
 final class ProductController extends AbstractController
 {

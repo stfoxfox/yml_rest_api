@@ -2,7 +2,6 @@
 
 namespace App\Tests\Application\Product\Query;
 
-use App\Application\Product\Query\Dto\PropertyDto;
 use App\Application\Product\Query\FindProductByIdQuery;
 use App\Application\Product\Query\FindProductByIdQueryHandler;
 use App\Application\Product\Query\Mapper\ProductMapper;
@@ -10,6 +9,7 @@ use App\Application\Query;
 use App\Application\QueryHandler;
 use App\Domain\Product\Exception\ProductNotFoundException;
 use App\Domain\Product\Service\FindProductServiceInterface;
+use App\Infrastructure\Http\Product\Response\Dto\PropertyDto;
 use App\Tests\Fixture\Domain\ProductFixture;
 use App\Tests\Fixture\Domain\PropertyFixture;
 use PHPUnit\Framework\MockObject\MockObject;

@@ -36,6 +36,32 @@ readonly class CategoryRepository implements CategoryRepositoryInterface
 
     public function findOneById(int $id): ?Category
     {
-        return null;
+        $result = json_decode(
+            $this->client->sendRequest(
+                sprintf("%s/_search", $this->configurationIndexService->getIndexName('category')),
+                'GET',
+                json_encode([
+                    'query' => [
+                        'term' => [
+                            'id' => $id,
+                        ],
+                    ],
+                    'size' => 1,
+                ])
+            )->getBody()->getContents(),
+            true
+        );
+
+        if (!isset($result['hits']['hits'][0])) {
+            return null;
+        }
+
+        return $this->serializer->denormalize(
+            data: $result['hits']['hits'][0],
+            type: Category::class,
+            context: [
+                'source' => 'elasticsearch',
+            ]
+        );
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\Product\Query\Dto;
+namespace App\Infrastructure\Http\Product\Response\Dto;
 
 use Nelmio\ApiDocBundle\Attribute\Model;
 use OpenApi\Attributes as OA;

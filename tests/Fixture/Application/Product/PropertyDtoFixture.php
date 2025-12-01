@@ -2,7 +2,7 @@
 
 namespace App\Tests\Fixture\Application\Product;
 
-use App\Application\Product\Query\Dto\PropertyDto;
+use App\Infrastructure\Http\Product\Response\Dto\PropertyDto;
 
 final class PropertyDtoFixture
 {
